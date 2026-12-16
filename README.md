@@ -63,6 +63,32 @@ Su objetivo es facilitar la organización doméstica mediante una interfaz intui
 
 ---
 
+## 📸 Capturas de pantalla
+
+### Inicio
+
+![Dashboard](screenshots/inicio.png)
+
+### Inventario
+
+![Inventario](screenshots/inventario.png)
+
+### Categorías
+
+![Categorías](screenshots/categorias.png)
+
+### Espacios del hogar
+
+![Espacios](screenshots/espacios.png)
+
+### Lista de compras
+
+![Lista de compras](screenshots/lista-compras.png)
+
+### Historial
+
+![Historial](screenshots/historial.png)
+
 ## 🛠️ Tecnologías utilizadas
 
 | Tecnología              | Uso                                 |
