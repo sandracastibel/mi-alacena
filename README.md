@@ -1,59 +1,202 @@
-# MiAlacena
+# 🌿 Mi Alacena
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+### Organiza tu hogar, simplifica tu día.
 
-## Development server
+Mi Alacena es una aplicación web desarrollada con Angular y Firebase que permite organizar el inventario del hogar, administrar categorías y espacios, gestionar listas de compras y consultar un historial de compras completadas.
 
-To start a local development server, run:
+Su objetivo es facilitar la organización doméstica mediante una interfaz intuitiva, funcional y visualmente agradable.
+
+---
+
+## ✨ Características principales
+
+### 🏡 Dashboard
+
+- Resumen de productos registrados.
+- Cantidad de espacios del hogar.
+- Productos próximos a caducar.
+- Listas de compras pendientes.
+
+### 📦 Inventario
+
+- Registro de productos.
+- Edición y eliminación de productos.
+- Control de cantidades.
+- Organización por categorías y espacios.
+- Búsqueda y filtros.
+- Seguimiento de fechas de caducidad.
+
+### 🗂️ Categorías
+
+- Categorías predeterminadas.
+- Creación de categorías personalizadas.
+- Edición y eliminación de categorías personalizadas.
+- Iconografía SVG.
+
+### 🏠 Espacios del hogar
+
+- Organización de productos por espacios.
+- Espacios predeterminados.
+- Creación y administración de espacios personalizados.
+
+### 🛒 Lista de compras
+
+- Creación de listas.
+- Registro de productos y cantidades.
+- Edición de productos.
+- Seguimiento de productos adquiridos.
+- Incorporación de productos al inventario.
+
+### 📋 Historial
+
+- Consulta de listas completadas.
+- Visualización de productos adquiridos.
+- Registro de cantidades.
+- Identificación de productos incorporados al inventario.
+
+### 🔐 Autenticación
+
+- Registro de usuarios.
+- Inicio y cierre de sesión.
+- Protección de rutas.
+- Almacenamiento de información individual por usuario.
+
+---
+
+## 🛠️ Tecnologías utilizadas
+
+| Tecnología              | Uso                                 |
+| ----------------------- | ----------------------------------- |
+| Angular 22              | Framework principal                 |
+| TypeScript              | Lenguaje de programación            |
+| HTML5                   | Estructura                          |
+| CSS3                    | Diseño y estilos                    |
+| Firebase Authentication | Autenticación                       |
+| Cloud Firestore         | Base de datos                       |
+| AngularFire             | Integración de Firebase con Angular |
+| Git                     | Control de versiones                |
+| GitHub                  | Repositorio del proyecto            |
+
+---
+
+## 🎨 Diseño
+
+La interfaz utiliza una identidad visual inspirada en la naturaleza y el estilo cottagecore.
+
+**Características del diseño:**
+
+- Paleta de colores suaves y naturales.
+- Elementos botánicos.
+- Iconografía SVG.
+- Tipografía Cormorant Garamond y Lato.
+- Diseño adaptable a diferentes tamaños de pantalla.
+
+---
+
+## ⚙️ Instalación y ejecución
+
+### Requisitos previos
+
+- Node.js
+- npm
+- Angular CLI
+- Una cuenta de Firebase
+
+### 1. Clonar el repositorio
 
 ```bash
-ng serve
+git clone https://github.com/sandracastibel/mi-alacena.git
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### 2. Entrar al directorio
 
 ```bash
-ng generate component component-name
+cd mi-alacena
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### 3. Instalar dependencias
 
 ```bash
-ng generate --help
+npm install
 ```
 
-## Building
+### 4. Configurar Firebase
 
-To build the project run:
+Crea un proyecto en Firebase y habilita:
+
+- Authentication con correo electrónico y contraseña.
+- Cloud Firestore.
+
+Configura las credenciales de tu aplicación web de Firebase en la inicialización de Firebase del proyecto.
+
+Configura también las reglas de seguridad de Firestore para que cada usuario únicamente pueda consultar y modificar su propia información.
+
+**Importante:** No publiques claves privadas, archivos de cuentas de servicio ni credenciales administrativas.
+
+### 5. Ejecutar la aplicación
+
+```bash
+ng serve -o
+```
+
+La aplicación estará disponible en:
+
+```text
+http://localhost:4200/
+```
+
+---
+
+## 📁 Estructura del proyecto
+
+```text
+src/
+└── app/
+    ├── core/
+    │   ├── guards/
+    │   └── services/
+    │
+    ├── features/
+    │   ├── auth/
+    │   │   ├── login/
+    │   │   └── register/
+    │   │
+    │   ├── categories/
+    │   ├── dashboard/
+    │   ├── history/
+    │   ├── inventory/
+    │   ├── shopping-list/
+    │   └── spaces/
+    │
+    ├── app.config.ts
+    ├── app.routes.ts
+    └── app.ts
+```
+
+---
+
+## 🚀 Compilación para producción
+
+Para generar la versión de producción:
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Los archivos generados se encuentran en el directorio `dist/`.
 
-## Running unit tests
+---
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## 👩‍💻 Autora
 
-```bash
-ng test
-```
+Proyecto desarrollado como parte de mi portafolio de desarrollo web, con el propósito de aplicar conocimientos de Angular, TypeScript, Firebase y desarrollo de aplicaciones web.
 
-## Running end-to-end tests
+**GitHub:** [@sandracastibel](https://github.com/sandracastibel)
 
-For end-to-end (e2e) testing, run:
+---
 
-```bash
-ng e2e
-```
+## 📌 Estado del proyecto
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+**Primera versión publicada.**
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Mi Alacena continúa siendo un proyecto en desarrollo y puede recibir mejoras y nuevas funcionalidades.
