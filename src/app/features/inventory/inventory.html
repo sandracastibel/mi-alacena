@@ -1,0 +1,202 @@
+<section class="inventory-page">
+  <div class="page-heading">
+    <div>
+      <span class="section-label">ORGANIZA TU HOGAR</span>
+      <h1>Mi inventario</h1>
+      <p>Consulta y administra los productos que tienes en casa.</p>
+    </div>
+
+    <button class="add-button" type="button" (click)="openForm()">+ Agregar producto</button>
+  </div>
+
+  <div class="expiration-summary">
+    <div class="summary-card expired-card">
+      <span>Productos vencidos</span>
+      <strong>{{ expiredCount }}</strong>
+    </div>
+
+    <div class="summary-card expiring-card">
+      <span>Próximos a vencer</span>
+      <strong>{{ expiringCount }}</strong>
+    </div>
+  </div>
+
+  <div class="inventory-card">
+    <div class="inventory-toolbar">
+      <div>
+        <h2>Mis productos</h2>
+        <p>Todos tus productos en un solo lugar.</p>
+      </div>
+
+      <input
+        type="search"
+        placeholder="Buscar producto..."
+        aria-label="Buscar producto"
+        [(ngModel)]="searchTerm"
+      />
+
+      <div class="inventory-filters">
+        <select [(ngModel)]="categoryFilter" aria-label="Filtrar por categoría">
+          <option value="">Todas las categorías</option>
+          <option value="Despensa">Despensa</option>
+          <option value="Lácteos">Lácteos</option>
+          <option value="Frutas y verduras">Frutas y verduras</option>
+          <option value="Limpieza">Limpieza</option>
+          <option value="Higiene personal">Higiene personal</option>
+          <option value="Otros">Otros</option>
+
+          @for (category of categories; track category.id) {
+            <option [value]="category.name">{{ category.name }}</option>
+          }
+        </select>
+
+        <select [(ngModel)]="locationFilter" aria-label="Filtrar por ubicación">
+          <option value="">Todas las ubicaciones</option>
+          <option value="Alacena">Alacena</option>
+          <option value="Refrigerador">Refrigerador</option>
+          <option value="Congelador">Congelador</option>
+          <option value="Cocina">Cocina</option>
+          <option value="Baño">Baño</option>
+          <option value="Lavandería">Lavandería</option>
+          <option value="Otro">Otro</option>
+
+          @for (space of spaces; track space.id) {
+            <option [value]="space.name">{{ space.name }}</option>
+          }
+        </select>
+
+        <select [(ngModel)]="expirationFilter" aria-label="Filtrar por caducidad">
+          <option value="">Todos los estados</option>
+          <option value="Vencido">Vencidos</option>
+          <option value="Próximo a vencer">Próximos a vencer</option>
+          <option value="Vigente">Vigentes</option>
+          <option value="Sin fecha">Sin fecha</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Categoría</th>
+            <th>Cantidad</th>
+            <th>Ubicación</th>
+            <th>Caducidad</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @if (filteredProducts.length > 0) {
+            @for (product of filteredProducts; track product.id) {
+              <tr>
+                <td>{{ product.name }}</td>
+                <td>{{ product.category }}</td>
+                <td>{{ product.quantity }}</td>
+                <td>{{ product.location }}</td>
+                <td>
+                  <span
+                    class="expiration-status"
+                    [class.expired]="getExpirationStatus(product.expirationDate) === 'Vencido'"
+                    [class.expiring]="
+                      getExpirationStatus(product.expirationDate) === 'Próximo a vencer'
+                    "
+                    [class.valid]="getExpirationStatus(product.expirationDate) === 'Vigente'"
+                  >
+                    {{ getExpirationStatus(product.expirationDate) }}
+                  </span>
+                </td>
+                <td>
+                  <button type="button" class="edit-button" (click)="editProduct(product)">
+                    Editar
+                  </button>
+
+                  <button type="button" class="delete-button" (click)="deleteProduct(product.id)">
+                    Eliminar
+                  </button>
+                </td>
+              </tr>
+            }
+          } @else {
+            <tr>
+              <td colspan="6" class="empty-message">Todavía no tienes productos registrados.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  @if (showForm) {
+    <div class="form-overlay">
+      <div class="product-form-card">
+        <div class="form-heading">
+          <div>
+            <span class="section-label">MI ALACENA</span>
+            <h2>Agregar producto</h2>
+          </div>
+
+          <button
+            type="button"
+            class="close-button"
+            (click)="closeForm()"
+            aria-label="Cerrar formulario"
+          >
+            ×
+          </button>
+        </div>
+
+        <form [formGroup]="productForm" (ngSubmit)="saveProduct()">
+          <label for="name">Nombre del producto</label>
+          <input id="name" type="text" formControlName="name" placeholder="Ej. Leche" />
+
+          <label for="category">Categoría</label>
+          <select id="category" formControlName="category">
+            <option value="">Selecciona una categoría</option>
+
+            <option value="Despensa">Despensa</option>
+            <option value="Lácteos">Lácteos</option>
+            <option value="Frutas y verduras">Frutas y verduras</option>
+            <option value="Limpieza">Limpieza</option>
+            <option value="Higiene personal">Higiene personal</option>
+            <option value="Otros">Otros</option>
+
+            @for (category of categories; track category.id) {
+              <option [value]="category.name">{{ category.name }}</option>
+            }
+          </select>
+
+          <label for="quantity">Cantidad</label>
+          <input id="quantity" type="number" min="1" formControlName="quantity" />
+
+          <label for="location">Ubicación</label>
+          <select id="location" formControlName="location">
+            <option value="">Selecciona un espacio</option>
+            <option value="Alacena">Alacena</option>
+            <option value="Refrigerador">Refrigerador</option>
+            <option value="Congelador">Congelador</option>
+            <option value="Cocina">Cocina</option>
+            <option value="Baño">Baño</option>
+            <option value="Lavandería">Lavandería</option>
+            <option value="Otro">Otro</option>
+
+            @for (space of spaces; track space.id) {
+              <option [value]="space.name">{{ space.name }}</option>
+            }
+          </select>
+
+          <label for="expirationDate">Fecha de caducidad</label>
+          <input id="expirationDate" type="date" formControlName="expirationDate" />
+
+          <div class="form-actions">
+            <button type="button" class="cancel-button" (click)="closeForm()">Cancelar</button>
+
+            <button type="submit" class="save-button">Guardar producto</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</section>

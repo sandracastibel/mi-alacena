@@ -1,0 +1,262 @@
+.history-page {
+  width: 100%;
+}
+
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.section-label {
+  color: var(--color-acento);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.page-heading h1 {
+  margin: 8px 0;
+  color: var(--color-texto);
+  font-family: var(--fuente-titulos);
+  font-size: 38px;
+  font-weight: 600;
+}
+
+.page-heading p {
+  margin: 0;
+  color: var(--color-texto);
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.history-section {
+  width: 100%;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.section-heading h2 {
+  margin: 0 0 6px;
+  color: var(--color-acento);
+  font-family: var(--fuente-titulos);
+  font-size: 25px;
+}
+
+.section-heading p {
+  margin: 0;
+  color: var(--color-texto);
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.history-count {
+  padding: 8px 14px;
+  border-radius: 20px;
+  background-color: var(--color-secundario);
+  color: var(--color-acento);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.history-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.history-card {
+  padding: 24px;
+  border: 1px solid var(--color-secundario);
+  border-radius: 16px;
+  background-color: #fff;
+  box-shadow: 0 4px 14px rgba(53, 75, 58, 0.05);
+}
+
+.history-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.history-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: #edf1e5;
+  color: var(--color-acento);
+}
+
+.history-icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+.completed-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  background-color: #e7efe5;
+  color: #486b4b;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.history-card > h3 {
+  margin: 0 0 8px;
+  color: var(--color-acento);
+  font-family: var(--fuente-titulos);
+  font-size: 25px;
+}
+
+.history-date {
+  margin: 0 0 22px;
+  color: var(--color-texto);
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.history-products {
+  padding-top: 18px;
+  border-top: 1px solid #e9ede5;
+}
+
+.history-products h4 {
+  margin: 0 0 14px;
+  color: var(--color-acento);
+  font-size: 13px;
+}
+
+.history-product {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eef0eb;
+}
+
+.history-product:last-child {
+  border-bottom: none;
+}
+
+.history-product > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.product-name {
+  color: var(--color-texto);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.product-quantity {
+  color: var(--color-texto);
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.inventory-badge,
+.not-inventory-badge {
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.inventory-badge {
+  background-color: #e7efe5;
+  color: #486b4b;
+}
+
+.not-inventory-badge {
+  background-color: #f2eee5;
+  color: #8a7654;
+}
+
+.history-card-footer {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #e9ede5;
+  color: var(--color-texto);
+  font-size: 11px;
+  text-align: right;
+  opacity: 0.7;
+}
+
+.empty-state {
+  padding: 55px 25px;
+  border: 1px dashed var(--color-secundario);
+  border-radius: 16px;
+  background-color: rgba(255, 255, 255, 0.45);
+  text-align: center;
+}
+
+.empty-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 18px;
+  border-radius: 16px;
+  background-color: #edf1e5;
+  color: var(--color-acento);
+}
+
+.empty-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.empty-state h3 {
+  margin: 0 0 8px;
+  color: var(--color-acento);
+  font-family: var(--fuente-titulos);
+  font-size: 23px;
+}
+
+.empty-state p {
+  margin: 0;
+  color: var(--color-texto);
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+@media (max-width: 900px) {
+  .history-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .page-heading h1 {
+    font-size: 32px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .history-card {
+    padding: 18px;
+  }
+
+  .history-product {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

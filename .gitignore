@@ -42,3 +42,17 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Variables de entorno y credenciales privadas
+.env
+.env.*
+!.env.example
+
+# Credenciales de Firebase Admin
+*serviceAccount*.json
+firebase-adminsdk-*.json
+
+# Archivos locales de Firebase
+.firebase/
+firebase-debug.log
+firestore-debug.log

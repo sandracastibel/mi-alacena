@@ -1,0 +1,230 @@
+<div class="spaces-page">
+  <div class="page-heading">
+    <div>
+      <span class="section-label">ORGANIZACIÓN DEL HOGAR</span>
+      <h1>Espacios del hogar</h1>
+      <p>Organiza tus productos según el lugar donde los guardas.</p>
+    </div>
+
+    <button type="button" class="add-button" (click)="openForm()">+ Agregar espacio</button>
+  </div>
+
+  <div class="spaces-grid">
+    @for (space of spaces; track space.id) {
+      <div class="space-card">
+        <span class="space-icon">
+          @switch (space.icon) {
+            @case ('kitchen') {
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 21V8l8-5 8 5v13" />
+                <path d="M8 21v-7h8v7" />
+                <path d="M8 9h8" />
+              </svg>
+            }
+            @case ('pantry') {
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 4h14v17H5z" />
+                <path d="M5 10h14M5 16h14" />
+                <path d="M9 7h.01M9 13h.01M9 19h.01" />
+              </svg>
+            }
+            @case ('fridge') {
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="5" y="2" width="14" height="20" rx="2" />
+                <path d="M5 11h14M9 6v2M9 14v3" />
+              </svg>
+            }
+            @case ('freezer') {
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 2v20M3.34 7l17.32 10M20.66 7 3.34 17" />
+                <path d="m9 4 3-2 3 2M9 20l3 2 3-2" />
+                <path d="m3.5 10 0-3 3-1M20.5 10l0-3-3-1" />
+                <path d="m3.5 14 0 3 3 1M20.5 14l0 3-3 1" />
+              </svg>
+            }
+            @case ('bathroom') {
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" />
+                <path d="M7 12V6a3 3 0 0 1 6 0" />
+                <path d="M8 20v2M16 20v2" />
+              </svg>
+            }
+            @case ('laundry') {
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="4" y="2" width="16" height="20" rx="2" />
+                <circle cx="12" cy="13" r="5" />
+                <path d="M8 5h.01M11 5h.01M8 13a4 4 0 0 0 7 2" />
+              </svg>
+            }
+            @case ('bedroom') {
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 20V9M21 20V9M3 14h18v6M3 11a2 2 0 0 1 2-2h5v5H3z" />
+                <path d="M10 11a2 2 0 0 1 2-2h5a4 4 0 0 1 4 4v1H10z" />
+              </svg>
+            }
+            @case ('living-room') {
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 12V9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3" />
+                <path d="M3 12h18v6H3zM5 18v3M19 18v3" />
+                <path d="M7 7V5h10v2" />
+              </svg>
+            }
+            @case ('box') {
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m3 7 9-4 9 4v11l-9 4-9-4V7z" />
+                <path d="m3 7 9 4 9-4M12 11v11" />
+              </svg>
+            }
+          }
+        </span>
+
+        <h2>{{ space.name }}</h2>
+        <p>{{ space.description }}</p>
+
+        @if (!space.isDefault) {
+          <div class="space-actions">
+            <button type="button" (click)="editSpace(space)">Editar</button>
+
+            <button type="button" class="delete-space" (click)="deleteSpace(space)">
+              Eliminar
+            </button>
+          </div>
+        }
+      </div>
+    } @empty {
+      <p>No hay espacios disponibles.</p>
+    }
+  </div>
+  @if (showForm) {
+    <div class="modal-overlay">
+      <div class="space-modal">
+        <div class="modal-header">
+          <div>
+            <span class="section-label">ORGANIZACIÓN DEL HOGAR</span>
+            <h2>{{ editingSpaceId ? 'Editar espacio' : 'Nuevo espacio' }}</h2>
+          </div>
+
+          <button type="button" class="close-button" (click)="closeForm()">×</button>
+        </div>
+
+        <form [formGroup]="spaceForm" (ngSubmit)="saveSpace()">
+          <div class="form-group">
+            <label for="spaceName">Nombre del espacio</label>
+
+            <input id="spaceName" type="text" formControlName="name" placeholder="Ej. Oficina" />
+
+            @if (spaceForm.controls.name.touched && spaceForm.controls.name.invalid) {
+              <small class="field-error"> El nombre debe tener al menos 3 caracteres. </small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="spaceDescription">Descripción</label>
+
+            <textarea
+              id="spaceDescription"
+              formControlName="description"
+              placeholder="Describe qué guardas en este espacio..."
+              rows="3"
+            ></textarea>
+
+            @if (spaceForm.controls.description.touched && spaceForm.controls.description.invalid) {
+              <small class="field-error"> La descripción es obligatoria. </small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="spaceIcon">Icono</label>
+
+            <select id="spaceIcon" formControlName="icon">
+              <option value="kitchen">Cocina</option>
+              <option value="pantry">Despensa</option>
+              <option value="fridge">Refrigerador</option>
+              <option value="freezer">Congelador</option>
+              <option value="bathroom">Baño</option>
+              <option value="laundry">Lavandería</option>
+              <option value="bedroom">Dormitorio</option>
+              <option value="living-room">Sala</option>
+              <option value="box">Otros</option>
+            </select>
+          </div>
+
+          @if (errorMessage) {
+            <p class="form-error">{{ errorMessage }}</p>
+          }
+
+          <div class="form-actions">
+            <button type="button" class="cancel-button" (click)="closeForm()">Cancelar</button>
+
+            <button type="submit" class="save-button">
+              {{ editingSpaceId ? 'Guardar cambios' : 'Crear espacio' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</div>

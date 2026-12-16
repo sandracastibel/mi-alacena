@@ -1,0 +1,318 @@
+/* Estructura general */
+:host {
+  display: block;
+  min-height: 100vh;
+  font-family: var(--fuente-general);
+}
+
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Barra lateral */
+.sidebar {
+  width: 260px;
+  min-height: 100vh;
+  background-color: var(--color-principal);
+  padding: 30px 22px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+/* Identidad de marca */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 35px;
+  border-bottom: 1px solid rgba(53, 75, 58, 0.2);
+}
+
+.brand-icon {
+  width: 42px;
+  height: 42px;
+  color: var(--color-acento);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.brand-name h1 {
+  font-family: var(--fuente-titulos);
+  font-size: 29px;
+  color: var(--color-acento);
+  margin: 0;
+}
+
+.brand-name span {
+  font-size: 11px;
+  color: var(--color-acento);
+  letter-spacing: 1px;
+}
+
+/* Navegación */
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 35px;
+}
+
+.nav-heading {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--color-acento);
+  opacity: 0.7;
+  margin-bottom: 12px;
+}
+
+.navigation a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  text-decoration: none;
+  color: var(--color-acento);
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.navigation a .nav-icon {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.navigation a .nav-icon svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+  overflow: visible;
+}
+
+.navigation a .shopping-icon {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: initial;
+}
+
+.navigation a .shopping-icon svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+  overflow: visible;
+}
+
+.navigation a:hover,
+.navigation a.active {
+  background-color: var(--color-fondo);
+  color: var(--color-acento);
+}
+
+/* Pie de la barra lateral */
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 25px;
+  border-top: 1px solid rgba(53, 75, 58, 0.2);
+  display: flex;
+  flex-direction: column;
+  color: var(--color-acento);
+  font-family: var(--fuente-titulos);
+  font-size: 17px;
+  text-align: center;
+}
+
+.footer-leaf {
+  font-size: 30px;
+  margin-top: 10px;
+}
+
+/* Contenido principal */
+.main-container {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Encabezado */
+.topbar {
+  min-height: 115px;
+  background-color: var(--color-secundario);
+  padding: 25px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.welcome-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--color-acento);
+}
+
+.topbar h2 {
+  font-family: var(--fuente-titulos);
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--color-acento);
+  margin: 5px 0 0;
+}
+
+/* Perfil */
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-acento);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--color-fondo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+}
+
+.logout-button {
+  background-color: var(--color-secundario);
+  border: 1px solid rgba(53, 75, 58, 0.12);
+  border-radius: 8px;
+  color: var(--color-acento);
+  padding: 9px 14px;
+  font-family: var(--fuente-general);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.logout-button:hover {
+  background-color: var(--color-principal);
+  transform: translateY(-1px);
+}
+
+.logout-button:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 3px;
+}
+
+/* Área de contenido */
+.main-content {
+  flex: 1;
+  padding: 35px 40px;
+  background-color: var(--color-fondo);
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 768px) {
+  .app-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    padding: 18px;
+  }
+
+  .brand {
+    padding-bottom: 15px;
+  }
+
+  .navigation {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 18px;
+  }
+
+  .nav-heading,
+  .sidebar-footer {
+    display: none;
+  }
+
+  .navigation a {
+    font-size: 12px;
+    padding: 9px;
+  }
+
+  .topbar {
+    padding: 20px;
+  }
+
+  .topbar h2 {
+    font-size: 25px;
+  }
+
+  .main-content {
+    padding: 20px;
+  }
+
+  .shopping-icon {
+    width: 19px;
+    height: 19px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .shopping-icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Botón de cierre de sesión */
+  .logout-button {
+    background-color: transparent;
+    border: 1px solid rgba(53, 75, 58, 0.25);
+    border-radius: 20px;
+    color: var(--color-acento);
+    padding: 9px 16px;
+    font-family: var(--fuente-general);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .logout-button:hover {
+    background-color: var(--color-acento);
+    border-color: var(--color-acento);
+    color: var(--color-fondo);
+  }
+
+  .logout-button:focus-visible {
+    outline: 2px solid var(--color-acento);
+    outline-offset: 3px;
+  }
+}

@@ -1,0 +1,360 @@
+<div class="shopping-page">
+  @if (!selectedList) {
+    <!-- Encabezado -->
+    <div class="page-heading">
+      <div>
+        <span class="section-label">ORGANIZA TUS COMPRAS</span>
+        <h1>Lista de compras</h1>
+        <p>Prepara tus compras y lleva el control de lo que necesitas.</p>
+      </div>
+    </div>
+
+    <!-- Crear lista -->
+    <section class="create-list-card">
+      <div>
+        <h2>Nueva lista</h2>
+        <p>Organiza tus productos pendientes de comprar.</p>
+      </div>
+
+      <div class="create-list-form">
+        <input
+          type="text"
+          placeholder="Ej. Compras de la semana"
+          [(ngModel)]="newListName"
+          (keyup.enter)="addList()"
+          aria-label="Nombre de la nueva lista"
+        />
+
+        <button
+          type="button"
+          class="primary-button"
+          (click)="addList()"
+          [disabled]="!newListName.trim()"
+        >
+          + Crear lista
+        </button>
+      </div>
+    </section>
+
+    <!-- Listas guardadas -->
+    <section class="lists-section">
+      <div class="section-heading">
+        <div>
+          <h2>Mis listas</h2>
+          <p>Tus listas de compras guardadas.</p>
+        </div>
+
+        <span class="list-count">{{ lists.length }} listas</span>
+      </div>
+
+      @if (lists.length === 0) {
+        <div class="empty-state">
+          <div class="empty-icon">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M4 8H20L18.5 20H5.5L4 8Z"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M9 8L12 4L15 8"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+
+          <h3>Aún no tienes listas</h3>
+          <p>Crea tu primera lista para comenzar a organizar tus compras.</p>
+        </div>
+      } @else {
+        <div class="lists-grid">
+          @for (list of lists; track list.id) {
+            <article class="list-card">
+              <div class="list-card-top">
+                <div class="list-icon">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 8H20L18.5 20H5.5L4 8Z"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M9 8L12 4L15 8"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+
+                <span class="status-label" [class.completed]="list.status === 'completed'">
+                  {{ list.status === 'completed' ? 'Completada' : 'En progreso' }}
+                </span>
+              </div>
+
+              <h3>{{ list.name }}</h3>
+
+              <p class="list-date">Creada el {{ list.createdAt | date: 'dd/MM/yyyy' }}</p>
+
+              <p class="list-progress">{{ list.items.length }} productos</p>
+
+              <div class="list-card-actions">
+                <button type="button" class="secondary-button" (click)="selectedListId = list.id!">
+                  Ver lista
+                </button>
+
+                <button
+                  type="button"
+                  class="delete-button"
+                  (click)="deleteList(list.id!)"
+                  aria-label="Eliminar lista"
+                >
+                  Eliminar
+                </button>
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </section>
+  } @else {
+    <!-- Detalle de la lista -->
+    <div class="page-heading detail-heading">
+      <div>
+        <button type="button" class="back-button" (click)="backToLists()">
+          ← Volver a mis listas
+        </button>
+
+        <span class="section-label">MI LISTA DE COMPRAS</span>
+        <h1>{{ selectedList.name }}</h1>
+        <p>Marca los productos conforme los vayas comprando.</p>
+      </div>
+    </div>
+
+    <!-- Agregar productos -->
+    @if (selectedList.status === 'active') {
+      <section class="create-list-card">
+        <div>
+          <h2>Agregar producto</h2>
+          <p>Incluye los productos que necesitas comprar.</p>
+        </div>
+
+        <div class="add-item-form">
+          <input
+            type="text"
+            [placeholder]="editingItemId ? 'Editar nombre del producto' : 'Nombre del producto'"
+            [(ngModel)]="newItemName"
+            (keyup.enter)="editingItemId ? updateItem() : addItem()"
+            aria-label="Nombre del producto"
+          />
+
+          <input type="number" min="1" [(ngModel)]="newItemQuantity" aria-label="Cantidad" />
+
+          @if (editingItemId) {
+            <button
+              type="button"
+              class="primary-button"
+              (click)="updateItem()"
+              [disabled]="!newItemName.trim() || newItemQuantity < 1"
+            >
+              Guardar cambios
+            </button>
+
+            <button type="button" class="secondary-button" (click)="cancelEditItem()">
+              Cancelar
+            </button>
+          } @else {
+            <button
+              type="button"
+              class="primary-button"
+              (click)="addItem()"
+              [disabled]="!newItemName.trim() || newItemQuantity < 1"
+            >
+              + Agregar
+            </button>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- Productos de la lista -->
+    <section class="items-section">
+      <div class="section-heading">
+        <div>
+          <h2>Productos</h2>
+          <p>{{ selectedList.items.length }} productos en esta lista.</p>
+        </div>
+      </div>
+
+      @if (selectedList.items.length === 0) {
+        <div class="empty-state">
+          <h3>Tu lista está vacía</h3>
+          <p>Agrega los productos que necesitas comprar.</p>
+        </div>
+      } @else {
+        <div class="shopping-items">
+          @for (item of selectedList.items; track item.id) {
+            <div class="shopping-item-wrapper">
+              <!-- Tarjeta del producto -->
+              <article class="shopping-item" [class.purchased]="item.purchased">
+                <label class="item-checkbox">
+                  <input
+                    type="checkbox"
+                    [checked]="item.purchased"
+                    [disabled]="selectedList.status === 'completed'"
+                    (change)="togglePurchased(item)"
+                  />
+
+                  <span class="custom-checkbox"></span>
+                </label>
+
+                <div class="item-information">
+                  <h3>{{ item.name }}</h3>
+                  <p>Cantidad: {{ item.quantity }}</p>
+                </div>
+
+                @if (item.purchased) {
+                  <span class="purchased-label">Comprado</span>
+
+                  @if (!item.addedToInventory) {
+                    <button
+                      type="button"
+                      class="secondary-button"
+                      (click)="openInventoryForm(item)"
+                    >
+                      Agregar al inventario
+                    </button>
+                  } @else {
+                    <span class="purchased-label">En inventario</span>
+                  }
+                } @else {
+                  <span class="pending-label">Pendiente</span>
+                }
+
+                @if (selectedList.status === 'active') {
+                  <div class="item-actions">
+                    <button type="button" class="secondary-button" (click)="editItem(item)">
+                      Editar
+                    </button>
+
+                    <button
+                      type="button"
+                      class="delete-button"
+                      (click)="deleteItem(item.id)"
+                      [disabled]="editingItemId === item.id"
+                    >
+                      Eliminar
+                    </button>
+                  </div>
+                }
+              </article>
+
+              <!-- Formulario para agregar al inventario -->
+              @if (addingToInventoryItemId === item.id) {
+                <div class="inventory-form">
+                  <h3>Agregar "{{ item.name }}" al inventario</h3>
+
+                  <div class="inventory-form-fields">
+                    <div>
+                      <label for="inventoryCategory">Categoría</label>
+
+                      <select id="inventoryCategory" [(ngModel)]="inventoryCategory">
+                        <option value="">Selecciona una categoría</option>
+                        <option value="Despensa">Despensa</option>
+                        <option value="Lácteos">Lácteos</option>
+                        <option value="Frutas y verduras">Frutas y verduras</option>
+                        <option value="Limpieza">Limpieza</option>
+                        <option value="Higiene personal">Higiene personal</option>
+                        <option value="Otros">Otros</option>
+
+                        @for (category of categories; track category.id) {
+                          <option [value]="category.name">
+                            {{ category.name }}
+                          </option>
+                        }
+                      </select>
+                    </div>
+
+                    <div>
+                      <label for="inventoryLocation">Espacio</label>
+
+                      <select id="inventoryLocation" [(ngModel)]="inventoryLocation">
+                        <option value="">Selecciona un espacio</option>
+                        <option value="Alacena">Alacena</option>
+                        <option value="Refrigerador">Refrigerador</option>
+                        <option value="Congelador">Congelador</option>
+                        <option value="Cocina">Cocina</option>
+                        <option value="Baño">Baño</option>
+                        <option value="Lavandería">Lavandería</option>
+                        <option value="Otro">Otro</option>
+
+                        @for (space of spaces; track space.id) {
+                          <option [value]="space.name">
+                            {{ space.name }}
+                          </option>
+                        }
+                      </select>
+                    </div>
+
+                    <div>
+                      <label for="inventoryExpirationDate"> Fecha de caducidad (opcional) </label>
+
+                      <input
+                        id="inventoryExpirationDate"
+                        type="date"
+                        [(ngModel)]="inventoryExpirationDate"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="inventory-form-actions">
+                    <button
+                      type="button"
+                      class="primary-button"
+                      (click)="addToInventory(item)"
+                      [disabled]="!inventoryCategory || !inventoryLocation"
+                    >
+                      Guardar en inventario
+                    </button>
+
+                    <button type="button" class="secondary-button" (click)="cancelInventoryForm()">
+                      Cancelar
+                    </button>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+    </section>
+
+    <!-- Completar lista -->
+    @if (selectedList.status === 'active') {
+      <div class="complete-list-section">
+        <button
+          type="button"
+          class="primary-button"
+          (click)="completeList()"
+          [disabled]="
+            selectedList.items.length === 0 || !selectedList.items.every((item) => item.purchased)
+          "
+        >
+          Completar lista
+        </button>
+
+        @if (selectedList.items.length > 0 && !selectedList.items.every((item) => item.purchased)) {
+          <p>Marca todos los productos como comprados para completar la lista.</p>
+        }
+      </div>
+    } @else {
+      <div class="completed-message">Esta lista ya fue completada.</div>
+    }
+  }
+</div>

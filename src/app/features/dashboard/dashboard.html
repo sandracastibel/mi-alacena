@@ -1,0 +1,188 @@
+<section class="dashboard">
+  <!-- Bienvenida -->
+  <div class="dashboard-welcome">
+    <div>
+      <span class="section-label">TU ESPACIO ORGANIZADO</span>
+      <h1>¡Bienvenida a Mi Alacena!</h1>
+      <p>Todo lo que necesitas para mantener tu hogar en orden, en un solo lugar.</p>
+    </div>
+
+    <div class="welcome-decoration">
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M60 108 C58 78 62 46 82 15"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+        />
+        <path
+          d="M60 83 C38 82 22 66 20 45
+          C42 45 57 58 60 83Z"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M65 64 C64 43 78 25 100 22
+          C101 44 87 60 65 64Z"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M59 98 C43 95 34 84 34 70
+          C49 73 57 83 59 98Z"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M60 83 L35 48 M65 64 L91 29"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+        />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Resumen general -->
+  <div class="dashboard-section">
+    <span class="section-label">UN VISTAZO A TU HOGAR</span>
+    <h2>Resumen general</h2>
+
+    <div class="summary-grid">
+      <!-- Productos -->
+      <article class="summary-card">
+        <div class="summary-icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M17 8H31V13L34 17V39H14V17L17 13V8Z"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            />
+            <path d="M17 13H31M14 22H34" stroke="currentColor" stroke-width="1.8" />
+            <path
+              d="M20 29H28M20 33H28"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+        <div>
+          <span class="summary-label">Productos registrados</span>
+          <strong>{{ totalProducts }}</strong>
+          <p>En tu inventario</p>
+        </div>
+      </article>
+
+      <!-- Espacios -->
+      <article class="summary-card">
+        <div class="summary-icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M7 22L24 8L41 22"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M12 20V40H36V20"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M20 40V27H28V40"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M16 25H17M31 25H32"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+        <div>
+          <span class="summary-label">Espacios del hogar</span>
+          <strong>{{ totalSpaces }}</strong>
+          <p>Para organizar tus productos</p>
+        </div>
+      </article>
+
+      <!-- Caducidad -->
+      <article class="summary-card">
+        <div class="summary-icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect
+              x="9"
+              y="12"
+              width="30"
+              height="28"
+              rx="3"
+              stroke="currentColor"
+              stroke-width="1.8"
+            />
+            <path
+              d="M16 8V16M32 8V16M9 20H39"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+            <circle cx="24" cy="29" r="6" stroke="currentColor" stroke-width="1.6" />
+            <path
+              d="M24 25V29L27 31"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+        <div>
+          <span class="summary-label">Próximos a caducar</span>
+          <strong>{{ expiringProducts }}</strong>
+          <p>Vencen en los próximos 7 días</p>
+        </div>
+      </article>
+
+      <!-- Compras -->
+      <article class="summary-card">
+        <div class="summary-icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M8 18H40L36 39H12L8 18Z"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M17 18L24 8L31 18"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M18 24V33M24 24V33M30 24V33"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+        <div>
+          <span class="summary-label">Listas pendientes</span>
+          <strong>{{ pendingLists }}</strong>
+          <p>Compras por completar</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

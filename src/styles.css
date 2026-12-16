@@ -1,1 +1,24 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  /* Paleta de colores */
+  --color-fondo: #e5ebcb;
+  --color-principal: #a3b5a1;
+  --color-secundario: #b9c6b5;
+  --color-acento: #354b3a;
+  --color-texto: #827b8b;
+
+  /* Tipografías */
+  --fuente-titulos: 'Cormorant Garamond', serif;
+  --fuente-general: 'Lato', sans-serif;
+}
+
+/* Configuración general */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente-general);
+}
